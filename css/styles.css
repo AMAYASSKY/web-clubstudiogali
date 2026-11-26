@@ -1,0 +1,861 @@
+/* ==========================================================================
+   CLUBSTUDIOGALI - Hoja de estilos
+   Enfoque: mobile-first (se diseña para celular y se amplía en pantallas grandes)
+   Índice:
+   1. Variables
+   2. Reset y base
+   3. Accesibilidad
+   4. Botones
+   5. Header
+   6. Hero
+   7. Secciones y títulos
+   8. Tarjetas
+   9. Galería
+   10. Pasos
+   11. Preguntas frecuentes
+   12. Contacto y formulario
+   13. Footer
+   14. Botón flotante de WhatsApp
+   15. Pantallas medianas y grandes
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. VARIABLES (se cambian acá y se actualiza todo el sitio)
+   ========================================================================== */
+:root {
+  /* Paleta 60 / 30 / 10 */
+  --color-bg: #F3EEE6;            /* 60% dominante */
+  --color-secondary: #B9A58A;     /* 30% secundario */
+  --color-accent: #171512;        /* 10% acento */
+  --color-accent-dark: #292323;   /* hover del acento */
+
+  /* Neutros */
+  --color-text: #2B1E24;
+  --color-text-soft: #5E4C55;
+  --color-surface: #FFFFFF;
+  --color-border: #E3CFCF;
+
+  /* Tipografías */
+  --font-display: sans-serif, georgia;
+  --font-body: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Medidas */
+  --container: 1100px;
+  --gutter: max(1.25rem, calc((100% - var(--container)) / 2));
+  --header-h: 5rem;;
+  --radius: 20px;
+  --shadow: 0 8px 24px rgba(43, 30, 36, 0.08);
+  --shadow-hover: 0 14px 32px rgba(43, 30, 36, 0.14);
+}
+
+
+/* ==========================================================================
+   2. RESET Y BASE
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h); /* el header fijo no tapa los títulos */
+}
+
+body,
+h1, h2, h3,
+p, figure, blockquote, ol, address {
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+address {
+  font-style: normal;
+}
+
+::selection {
+  background: var(--color-secondary);
+}
+
+
+/* ==========================================================================
+   3. ACCESIBILIDAD
+   ========================================================================== */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.6rem 1rem;
+  color: var(--color-bg);
+  background: var(--color-accent);
+  border-radius: 8px;
+  text-decoration: none;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Respeta a quienes tienen desactivadas las animaciones en su dispositivo */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   4. BOTONES
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.75rem;
+  border: 0;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary {
+  color: var(--color-bg);
+  background: var(--color-accent);
+}
+
+.btn-primary:hover {
+  background: var(--color-accent-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn-small {
+  padding: 0.55rem 1.1rem;
+  font-size: 0.875rem;
+}
+
+
+/* ==========================================================================
+   5. HEADER (barra flotante tipo vidrio)
+   ========================================================================== */
+   .site-header {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  max-width: var(--container);
+  min-height: 3.75rem;
+  margin-inline: auto;
+  padding: 0.5rem 0.6rem 0.5rem 1.1rem;
+  background: rgba(251, 246, 243, 0.8);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+}
+
+/* Si el navegador no soporta el desenfoque, la barra se vuelve más opaca para que se lea */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header {
+    background: rgba(251, 246, 243, 0.97);
+  }
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: clamp(0.85rem, 3.8vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--color-accent);
+}
+
+
+
+/* ==========================================================================
+   6. HERO (foto a pantalla completa)
+   ========================================================================== */
+.hero {
+  position: relative;
+  isolation: isolate; /* crea su propio "nivel" para ordenar capas sin afectar al resto */
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: end; /* el contenido se ancla abajo */
+  gap: 1.5rem;
+  min-height: 100vh;
+  min-height: 100svh; /* en celulares, descuenta la barra del navegador */
+  padding-top: calc(var(--header-h) + 3rem);
+  padding-bottom: clamp(2rem, 6vw, 4rem);
+  padding-inline: var(--gutter);
+  color: var(--color-bg);
+  background-color: var(--color-text); /* respaldo mientras carga la foto */
+}
+
+/* Capa 1 (al fondo): la foto */
+.hero > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Capa 2: degradado oscuro para que el texto se lea sobre cualquier foto */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to top,
+    rgba(43, 30, 36, 0.85) 0%,
+    rgba(43, 30, 36, 0.45) 45%,
+    rgba(43, 30, 36, 0.15) 100%
+  );
+}
+
+/* Capa 3: el contenido */
+.hero-text {
+  max-width: 640px;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  line-height: 1.05;
+  color: var(--color-bg);
+}
+
+.hero-text p {
+  max-width: 45ch;
+  margin-block: 1.25rem 2rem;
+  font-size: 1.125rem;
+  color: rgba(251, 246, 243, 0.88);
+}
+
+/* Botón invertido: crema con texto ciruela, para que resalte sobre la foto oscura */
+.hero .btn-primary {
+  padding: 1rem 2.25rem;
+  color: var(--color-accent);
+  background: var(--color-bg);
+}
+
+.hero .btn-primary:hover {
+  background: var(--color-secondary);
+}
+
+/* Efecto vidrio compartido por las etiquetas y la tarjeta de reseñas */
+.hero-chips a,
+.hero-rating {
+  background: rgba(251, 246, 243, 0.14);
+  border: 1px solid rgba(251, 246, 243, 0.3);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-chips a {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-bg);
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.hero-chips a:hover {
+  background: rgba(251, 246, 243, 0.28);
+}
+
+.hero-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: fit-content;
+  padding: 0.85rem 1.25rem;
+  border-radius: 16px;
+}
+
+.hero-rating .stars {
+  color: var(--color-secondary);
+  letter-spacing: 0.1em;
+}
+
+.hero-rating p {
+  font-size: 0.9rem;
+}
+
+
+/* ==========================================================================
+   7. SECCIONES Y TÍTULOS
+   ========================================================================== */
+.section {
+  padding-block: clamp(3rem, 8vw, 5.5rem);
+  padding-inline: var(--gutter);
+}
+
+.section-alt {
+  background: var(--color-secondary);
+}
+
+.section h2 {
+  text-align: center;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+/* Barrita decorativa debajo de cada título */
+.section h2::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin: 0.75rem auto 0;
+  background: var(--color-accent);
+  border-radius: 2px;
+}
+
+.section-intro {
+  max-width: 60ch;
+  margin: 1rem auto 0;
+  text-align: center;
+  color: var(--color-text-soft);
+}
+
+.section-cta {
+  margin-top: 2.5rem;
+  text-align: center;
+}
+
+.section-p{
+    text-align: center;
+    margin-top: 5em;
+}
+/* Separación uniforme entre el título y el contenido de cada sección */
+.cards,
+.gallery,
+.steps,
+.faq,
+.contact-grid {
+  margin-top: 2.5rem;
+}
+
+
+/* ==========================================================================
+   8.1 TARJETAS DE SERVICIO (foto de fondo + panel inferior)
+   ========================================================================== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+.service-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* el contenido se ancla abajo */
+  min-height: 520px;
+  overflow: hidden; /* recorta la foto con las esquinas redondeadas */
+  color: var(--color-bg);
+  background-color: var(--color-accent-dark); /* respaldo si la foto no carga */
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* La foto cubre toda la tarjeta */
+.service-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.service-card:hover .service-card__img {
+  transform: scale(1.05);
+}
+
+/* Insignia arriba a la izquierda */
+.service-card__badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text);
+  background: rgba(251, 246, 243, 0.92);
+  border-radius: 999px;
+}
+
+.service-card__badge::before {
+  content: "\2605"; /* estrella */
+  color: var(--color-accent);
+}
+
+/* Panel inferior */
+.service-card__body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 4rem 1.4rem 1.4rem; /* el espacio de arriba es para que el degradado se desvanezca */
+}
+
+/* Fondo del panel: degradado oscuro + desenfoque que se desvanece hacia arriba */
+.service-card__body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to top,
+    rgba(43, 30, 36, 0.94) 0%,
+    rgba(43, 30, 36, 0.78) 55%,
+    rgba(43, 30, 36, 0) 100%
+  );
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to top, #000 60%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 60%, transparent 100%);
+}
+
+.service-card__title {
+  font-size: 1.3rem;
+  color: var(--color-bg);
+}
+
+/* En el HTML va después del título (mejor para lectores de pantalla y SEO),
+   pero "order: -1" lo muestra arriba, como en la referencia */
+.service-card__price {
+  order: -1;
+  margin-bottom: 0.15rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.service-card__desc {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  color: rgba(251, 246, 243, 0.82);
+}
+
+/* Datos con divisor vertical */
+.service-card__stats {
+  display: flex;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service-card__stats li {
+  display: flex;
+  flex-direction: column;
+  padding-right: 1.1rem;
+}
+
+.service-card__stats li + li {
+  padding-left: 1.1rem;
+  border-left: 1px solid rgba(251, 246, 243, 0.3);
+}
+
+.service-card__stats strong {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.service-card__stats span {
+  font-size: 0.75rem;
+  color: rgba(251, 246, 243, 0.7);
+}
+
+/* Línea final: ocupa todo el ancho, así es un área de toque grande en el celular */
+.service-card__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(251, 246, 243, 0.25);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-bg);
+  text-decoration: none;
+}
+
+.service-card__link span {
+  transition: transform 0.2s;
+}
+
+.service-card__link:hover span {
+  transform: translateX(4px);
+}
+
+/* El contorno ciruela casi no se vería sobre el fondo oscuro: acá usamos crema */
+.service-card__link:focus-visible {
+  outline-color: var(--color-bg);
+}
+
+/* ==========================================================================
+   9. GALERÍA
+   ========================================================================== */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.gallery figure {
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.gallery img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.gallery figure:hover img {
+  transform: scale(1.06);
+}
+
+
+/* ==========================================================================
+   10. PASOS (Cómo reservar)
+   ========================================================================== */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+
+.steps li {
+  text-align: center;
+  counter-increment: paso;
+}
+
+/* El número se genera con CSS, no hace falta escribirlo en el HTML */
+.steps li::before {
+  content: counter(paso);
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin: 0 auto 1rem;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-bg);
+  background: var(--color-accent);
+  border-radius: 50%;
+}
+
+.steps h3 {
+  margin-bottom: 0.4rem;
+  font-size: 1.2rem;
+}
+
+.steps p {
+  color: var(--color-text-soft);
+}
+
+
+/* ==========================================================================
+   11. PREGUNTAS FRECUENTES
+   ========================================================================== */
+.faq {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.faq details {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none; /* oculta la flecha por defecto en Safari */
+}
+
+.faq summary::after {
+  content: "+";
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+.faq details[open] summary::after {
+  content: "\2212"; /* signo menos */
+}
+
+.faq details p {
+  padding: 0 1.25rem 1.25rem;
+  color: var(--color-text-soft);
+}
+
+
+/* ==========================================================================
+   12. CONTACTO Y FORMULARIO
+   ========================================================================== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.contact-info {
+  padding: 1.75rem;
+  background: var(--color-secondary);
+  border-radius: var(--radius);
+}
+
+.contact-info p + p {
+  margin-top: 0.75rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.75rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field label {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--color-accent);
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.form .btn {
+  width: 100%;
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: 320px;
+  margin-top: 2.5rem;
+  border: 0;
+  border-radius: var(--radius);
+}
+
+
+/* ==========================================================================
+   13. FOOTER
+   ========================================================================== */
+.site-footer {
+  padding-block: 2.5rem 5.5rem; /* espacio extra abajo para el botón flotante */
+  padding-inline: var(--gutter);
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--color-bg);
+  background: var(--color-accent);
+}
+
+
+/* ==========================================================================
+   14. BOTÓN FLOTANTE DE WHATSAPP
+   ========================================================================== */
+.whatsapp-float {
+  position: fixed;
+  right: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.85rem 1.25rem;
+  font-weight: 700;
+  color: var(--color-bg);
+  background: var(--color-accent);
+  border: 2px solid var(--color-bg);
+  border-radius: 999px;
+  box-shadow: var(--shadow-hover);
+  text-decoration: none;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.whatsapp-float:hover {
+  background: var(--color-accent-dark);
+  transform: translateY(-2px);
+}
+
+
+/* ==========================================================================
+   15. PANTALLAS MEDIANAS Y GRANDES
+   ========================================================================== */
+@media (min-width: 768px) {
+  .contact-grid {
+    grid-template-columns: 1fr 1.2fr;
+    align-items: start;
+  }
+
+  .form .btn {
+    width: auto;
+    align-self: flex-start;
+  }
+
+  .map {
+    height: 400px;
+  }
+}
+@media (min-width: 768px) {
+  .site-header {
+    padding-left: 1.5rem;
+  }
+}
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "text  text"
+      "chips rating";
+    align-items: end;
+    gap: 2rem;
+  }
+
+  .hero-text   { grid-area: text; }
+  .hero-chips  { grid-area: chips; }
+  .hero-rating { grid-area: rating; }
+}
+/* ==========================================================================
+   16. ANIMACIÓN AL HACER SCROLL (la activa js/main.js)
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  animation: reveal-up 0.6s ease backwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
